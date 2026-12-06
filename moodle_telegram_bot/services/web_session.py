@@ -1,5 +1,5 @@
 from cryptography.fernet import Fernet, InvalidToken
-from bot.config import Config
+from moodle_telegram_bot.config import Config
 
 
 class WebSessionManager:

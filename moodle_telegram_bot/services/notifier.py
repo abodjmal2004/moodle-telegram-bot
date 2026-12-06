@@ -10,12 +10,12 @@ import logging
 
 from telegram.ext import ContextTypes
 
-from bot.config import Config
-from bot.utils.html_escape import esc
-from bot.services.email_service import send_email
-from bot.services.moodle_client import get_client, close_client
-from bot.services.web_session import session_manager
-from database.models import User, SeenItem, CoursePref
+from moodle_telegram_bot.config import Config
+from moodle_telegram_bot.utils.html_escape import esc
+from moodle_telegram_bot.services.email_service import send_email
+from moodle_telegram_bot.services.moodle_client import get_client, close_client
+from moodle_telegram_bot.services.web_session import session_manager
+from moodle_telegram_bot.database.models import User, SeenItem, CoursePref
 import json
 
 logger = logging.getLogger(__name__)

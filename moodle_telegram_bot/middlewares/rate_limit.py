@@ -1,6 +1,4 @@
 import time
-from telegram import Update
-from telegram.ext import ContextTypes
 
 class RateLimiter:
     def __init__(self):

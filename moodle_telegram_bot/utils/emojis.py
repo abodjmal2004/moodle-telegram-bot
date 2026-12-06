@@ -1,7 +1,7 @@
 """
 Message Helpers — HTML Formatting + Regular Emojis
 """
-from bot.utils.rich_text import Segment, build_rich_message
+from moodle_telegram_bot.utils.rich_text import Segment, build_rich_message
 
 # ═══════════════════════════════════════════════════════════════
 # Premium Custom Emoji IDs

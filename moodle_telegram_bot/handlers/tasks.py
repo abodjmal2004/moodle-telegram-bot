@@ -1,17 +1,17 @@
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes
-from bot.services.moodle_client import get_client, close_client
-from bot.utils.emojis import (
+from moodle_telegram_bot.services.moodle_client import get_client, close_client
+from moodle_telegram_bot.config import Config
+from moodle_telegram_bot.utils.emojis import (
     course_menu_msg, deadlines_msg, grades_msg, logout_msg,
     no_courses_msg, no_assignments_msg, no_announcements_msg,
     no_content_msg, no_grades_msg, no_deadlines_msg, no_grades_overall_msg,
     login_prompt_msg, session_expired_msg, error_msg, courses_list_msg
 )
-from bot.utils.telegram_helpers import safe_answer
-from bot.utils.html_escape import esc
-from database.models import User, CoursePref
+from moodle_telegram_bot.utils.telegram_helpers import safe_answer
+from moodle_telegram_bot.utils.html_escape import esc
+from moodle_telegram_bot.database.models import User
 import json
-import re
 import datetime
 
 # خريطة الأيقونات لأنواع الأنشطة بمودل — مستخدمة بكل دوال العرض (المحتوى
@@ -35,6 +35,51 @@ async def _is_banned(update: Update, context: ContextTypes.DEFAULT_TYPE) -> bool
     if db_user and db_user.is_banned:
         return True
     return False
+
+
+async def _respond(update: Update, context: ContextTypes.DEFAULT_TYPE, text: str) -> None:
+    """Reply to whichever kind of update triggered us (message or callback query)."""
+    if update.callback_query:
+        await safe_answer(update.callback_query)
+        try:
+            await update.callback_query.edit_message_text(text, parse_mode="HTML")
+            return
+        except Exception:
+            pass
+    await context.bot.send_message(
+        chat_id=update.effective_chat.id, text=text, parse_mode="HTML"
+    )
+
+
+async def _is_user_feature_disabled(
+    update: Update, context: ContextTypes.DEFAULT_TYPE, feature: str
+) -> bool:
+    """True if an admin disabled ``feature`` for this user (via /tune)."""
+    user = update.effective_user
+    db_session = context.bot_data.get('db_session')
+    if user is None or db_session is None:
+        return False
+    db_user = db_session.query(User).filter_by(telegram_id=user.id).first()
+    if not (db_user and db_user.disabled_features):
+        return False
+    try:
+        disabled = json.loads(db_user.disabled_features) or []
+    except (TypeError, ValueError):
+        return False
+    return feature in disabled
+
+
+async def _check_feature(
+    feature: str, update: Update, context: ContextTypes.DEFAULT_TYPE
+) -> bool:
+    """Check that ``feature`` is enabled globally and for this user."""
+    if not Config.feature_enabled(feature):
+        await _respond(update, context, "⛔ هالميزة معطّلة بإعدادات البوت.")
+        return False
+    if await _is_user_feature_disabled(update, context, feature):
+        await _respond(update, context, "⛔ هالميزة معطّلة لحسابك. تواصل مع الإدارة.")
+        return False
+    return True
 
 
 async def _ensure_client_ready(update: Update, context: ContextTypes.DEFAULT_TYPE) -> bool:
@@ -62,7 +107,7 @@ async def _ensure_client_ready(update: Update, context: ContextTypes.DEFAULT_TYP
     db_user = db_session.query(User).filter_by(telegram_id=user_id).first()
 
     if db_user and db_user.web_username:
-        from bot.services.web_session import session_manager
+        from moodle_telegram_bot.services.web_session import session_manager
         username, password = session_manager.decrypt_credentials(
             db_user.web_username, db_user.web_password
         )

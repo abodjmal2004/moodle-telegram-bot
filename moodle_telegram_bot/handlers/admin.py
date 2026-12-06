@@ -1,7 +1,6 @@
 import asyncio
 import datetime
 import os
-import json
 try:
     import psutil
 except ImportError:
@@ -9,9 +8,9 @@ except ImportError:
 import shutil
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes
-from bot.config import Config
-from database.models import User, AdminAction, BotAdmin, BotSetting
-from bot.utils.html_escape import esc
+from moodle_telegram_bot.config import Config
+from moodle_telegram_bot.database.models import User, AdminAction, BotAdmin, BotSetting
+from moodle_telegram_bot.utils.html_escape import esc
 
 # --- Helpers ---
 

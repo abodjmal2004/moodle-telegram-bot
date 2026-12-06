@@ -1,10 +1,10 @@
 from telegram import Update
 from telegram.ext import ContextTypes, ConversationHandler, MessageHandler, CommandHandler, filters
 import datetime
-from bot.services.moodle_client import get_client, close_client
-from bot.services.web_session import session_manager
-from bot.utils.emojis import build_login_success_msg
-from database.models import User
+from moodle_telegram_bot.services.moodle_client import get_client, close_client
+from moodle_telegram_bot.services.web_session import session_manager
+from moodle_telegram_bot.utils.emojis import build_login_success_msg
+from moodle_telegram_bot.database.models import User
 
 USERNAME, PASSWORD = range(2)
 

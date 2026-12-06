@@ -1,4 +1,4 @@
-from bot.services.moodle_scraper import MoodleClient
+from moodle_telegram_bot.services.moodle_scraper import MoodleClient
 
 # مخزن الجلسات لكل مستخدم
 _user_clients: dict[int, MoodleClient] = {}

@@ -3,10 +3,10 @@ import re
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes
 
-from bot.config import Config
-from bot.utils.emojis import build_welcome_back_msg
-from bot.utils.telegram_helpers import safe_answer
-from database.models import User
+from moodle_telegram_bot.config import Config
+from moodle_telegram_bot.utils.emojis import build_welcome_back_msg
+from moodle_telegram_bot.utils.telegram_helpers import safe_answer
+from moodle_telegram_bot.database.models import User
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 

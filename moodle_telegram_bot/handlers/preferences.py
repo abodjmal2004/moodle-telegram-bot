@@ -14,12 +14,11 @@ import logging
 from telegram import Update
 from telegram.ext import ContextTypes
 
-from bot.config import Config
-from bot.services.moodle_client import get_client
-from bot.utils.emojis import prefs_msg, toggle_ok_msg
-from bot.utils.html_escape import esc
-from bot.utils.telegram_helpers import safe_answer
-from database.models import User, CoursePref
+from moodle_telegram_bot.config import Config
+from moodle_telegram_bot.services.moodle_client import get_client
+from moodle_telegram_bot.utils.emojis import prefs_msg, toggle_ok_msg
+from moodle_telegram_bot.utils.html_escape import esc
+from moodle_telegram_bot.database.models import User, CoursePref
 
 logger = logging.getLogger(__name__)
 

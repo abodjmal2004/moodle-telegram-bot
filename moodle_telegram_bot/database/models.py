@@ -154,7 +154,7 @@ def init_db(database_url: str):
                     conn.rollback()  # العمود موجود فعلًا (أو خطأ آخر)
     
     # التأكد من وجود أدمن أولي لو كان .env معرف
-    from bot.config import Config
+    from moodle_telegram_bot.config import Config
     Session = sessionmaker(bind=engine)
     session = Session()
     try:

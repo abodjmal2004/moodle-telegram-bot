@@ -19,7 +19,7 @@ from email.mime.text import MIMEText
 import smtplib
 from email.header import Header
 
-from bot.config import Config
+from moodle_telegram_bot.config import Config
 
 logger = logging.getLogger(__name__)
 

@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## 1.0.0 — Packaging release
+
+### Added
+- `pyproject.toml` (PEP 621): the project is now installable with
+  `pip install .` / `pip install -e ".[dev]"` and exposes the `moodle-bot`
+  console script plus `python -m moodle_telegram_bot`.
+- GitHub Actions CI (ruff + pytest on Python 3.10/3.11/3.12 + build job).
+- `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue forms and a PR template.
+- Real pytest suite (config/feature flags, HTML escaping, rich-text entities,
+  database constraints) replacing the obsolete boot-logic scripts.
+
+### Changed
+- Package renamed from the too-generic `bot` to `moodle_telegram_bot`; the
+  `database` module moved to `moodle_telegram_bot.database`.
+- `main.py` logic moved to `moodle_telegram_bot/app.py`; `main.py` is now a thin
+  backwards-compatible wrapper.
+- README: badges, install instructions, configuration table, architecture and
+  contributing sections.
+
+### Fixed
+- Missing `_check_feature()` helper that made `/content` and `/news` crash with
+  `NameError`.
+
 ## 2026-08-11 — النسخة النهائية المستقرة
 
 ### Removed

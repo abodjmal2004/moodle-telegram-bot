@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="moodle-telegram-bot" width="100%"></p>
+
 # 🎓 Moodle Telegram Bot - Advanced Academic Assistant
 
 [![CI](https://github.com/abodjmal2004/moodle-telegram-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/abodjmal2004/moodle-telegram-bot/actions/workflows/ci.yml)

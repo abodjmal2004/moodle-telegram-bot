@@ -36,7 +36,7 @@ from moodle_telegram_bot.handlers.notifications import (
 from moodle_telegram_bot.middlewares.rate_limit import rate_limiter
 from moodle_telegram_bot.services.notifier import check_new_items_job
 from moodle_telegram_bot.utils.emojis import (
-    banned_msg, build_premium_welcome_msg, build_welcome_back_msg,
+    banned_msg, build_premium_welcome_msg, build_welcome_back_msg, help_msg,
 )
 from moodle_telegram_bot.utils.telegram_helpers import safe_answer
 from moodle_telegram_bot.database.models import init_db, User
@@ -91,6 +91,16 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
             context, update.effective_chat.id, text, entities,
             InlineKeyboardMarkup(keyboard),
         )
+
+
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user = update.effective_user
+    show_admin = (
+        Config.feature_enabled("admin_panel")
+        and user is not None
+        and await check_admin_permission(user.id, context)
+    )
+    await update.effective_message.reply_text(help_msg(show_admin), parse_mode="HTML")
 
 
 async def global_gate(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -181,6 +191,7 @@ async def _setup_application():
     # Middleware & Handlers
     application.add_handler(TypeHandler(Update, global_gate), group=-1)
     application.add_handler(CommandHandler('start', start_command))
+    application.add_handler(CommandHandler('help', help_command))
     application.add_handler(login_conv)
     application.add_handler(CommandHandler('logout', do_logout))
     application.add_handler(CommandHandler('email', set_email))

@@ -19,6 +19,9 @@ You can try the bot on Telegram: [@m_alaqsa_bot](https://t.me/m_alaqsa_bot)
 
 ## 🌟 Key Features
 
+Send `/help` before or after signing in to see the student commands and their arguments.
+Admins also see management commands when the admin panel is enabled.
+
 ### 👨‍🎓 Student Dashboard
 - **Course Overview**: View all enrolled courses with a single tap.
 - **Assignments & Deadlines**: Stay on top of your tasks with upcoming deadline reminders.
